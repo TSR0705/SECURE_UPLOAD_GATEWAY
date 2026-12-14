@@ -11,3 +11,12 @@ docker compose exec -T postgres pg_dump -U sug_admin -d sug -Fc > "$OUT/sug.pgdu
 docker run --rm -v sug_minio_data:/data:ro -v "$OUT":/out alpine tar -czf /out/minio-data.tgz -C /data .
 tar -czf "$OUT/secrets.tgz" secrets .env
 echo "backup written to $OUT (contains the encryption key - keep it private)"
+
+# Scheduled runs (sug-backup.timer, see install-backup.sh) mark their backups and keep only the
+# newest SUG_BACKUP_KEEP of those. Backups made by hand are never deleted by this script.
+if [ -n "${SUG_BACKUP_KEEP:-}" ]; then
+  touch "$OUT/.scheduled"
+  ls -1d /var/backups/sug/*/ 2>/dev/null | sort -r | while read -r d; do
+    [ -f "$d/.scheduled" ] && echo "$d"
+  done | tail -n +"$((SUG_BACKUP_KEEP + 1))" | xargs -r rm -rf --
+fi

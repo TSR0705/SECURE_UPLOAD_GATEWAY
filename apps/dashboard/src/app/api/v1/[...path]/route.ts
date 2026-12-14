@@ -1,4 +1,10 @@
 import { NextResponse } from 'next/server';
+import {
+  isConnectFailure,
+  markUpstreamUnreachable,
+  upstreamRetryInMs,
+} from '../../../../lib/api/upstream-breaker';
+import { gatewayDownResponse } from '../../../../lib/api/gateway-wake';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -13,6 +19,9 @@ const HOP_BY_HOP_HEADERS = new Set([
   'transfer-encoding',
   'upgrade',
   'host',
+  // Vercel's per-request OIDC token is a credential for this dashboard (see gateway-wake.ts);
+  // the gateway has no use for it and must not receive or log it.
+  'x-vercel-oidc-token',
 ]);
 
 function getUpstreamBaseUrl(): string {
@@ -30,7 +39,31 @@ type RouteContext = {
   params: Promise<{ path: string[] }>;
 };
 
+function unreachable(detail: string, retryInMs?: number): Response {
+  return NextResponse.json(
+    {
+      type: 'urn:sug:error:gateway-unreachable',
+      title: 'Gateway Service Unavailable',
+      status: 503,
+      detail,
+    },
+    {
+      status: 503,
+      headers:
+        retryInMs !== undefined ? { 'retry-after': String(Math.ceil(retryInMs / 1000)) } : {},
+    },
+  );
+}
+
 async function proxyRequest(request: Request, context: RouteContext): Promise<Response> {
+  const retryInMs = upstreamRetryInMs();
+  if (retryInMs > 0) {
+    return gatewayDownResponse(request, {
+      title: 'Gateway Service Unavailable',
+      detail: 'Upstream API was unreachable moments ago; not retried yet',
+      retryInMs,
+    });
+  }
   const { path } = await context.params;
   const incomingUrl = new URL(request.url);
   const encodedPath = path.map((segment) => encodeURIComponent(segment)).join('/');
@@ -101,15 +134,11 @@ async function proxyRequest(request: Request, context: RouteContext): Promise<Re
       err instanceof Error
         ? `${err.message}${cause?.code || cause?.message ? ` (${cause.code ?? cause.message})` : ''}`
         : 'Upstream API unreachable';
-    return NextResponse.json(
-      {
-        type: 'urn:sug:error:gateway-unreachable',
-        title: 'Gateway Service Unavailable',
-        status: 503,
-        detail,
-      },
-      { status: 503 },
-    );
+    if (isConnectFailure(cause?.code)) {
+      markUpstreamUnreachable();
+      return gatewayDownResponse(request, { title: 'Gateway Service Unavailable', detail });
+    }
+    return unreachable(detail);
   }
 }
 

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   NETWORK_MESSAGE,
   SERVICE_OFFLINE_MESSAGE,
+  SERVICE_STARTING_MESSAGE,
   describeError,
   problemMessage,
 } from '@/lib/api/problem-message';
@@ -16,6 +17,11 @@ describe('problemMessage', () => {
     const msg = problemMessage(503, body, 'Request failed');
     expect(msg).toBe(SERVICE_OFFLINE_MESSAGE);
     expect(msg).not.toMatch(/UND_ERR|fetch failed/);
+  });
+
+  it('says the service is starting when the dashboard has woken the gateway', () => {
+    const body = { type: 'urn:sug:error:gateway-starting', detail: 'starting' };
+    expect(problemMessage(503, body, 'Request failed')).toBe(SERVICE_STARTING_MESSAGE);
   });
 
   it('treats 502, 503 and 504 without a body as the service being offline', () => {

@@ -5,11 +5,14 @@
  * the proxy answers 503 with type `urn:sug:error:gateway-unreachable` and a technical detail such
  * as "fetch failed (UND_ERR_CONNECT_TIMEOUT)". That detail is useful in logs but not on a sign-in
  * form, so it is replaced here. Messages from the gateway itself (wrong password, validation,
- * rate limit) are passed through unchanged.
+ * rate limit) are passed through unchanged. When the dashboard has asked Azure to start the
+ * sleeping gateway, the proxy answers `urn:sug:error:gateway-starting` instead.
  */
 
 export const SERVICE_OFFLINE_MESSAGE =
   'The service is offline or cannot be reached right now. Nothing was sent or saved. Please try again later.';
+export const SERVICE_STARTING_MESSAGE =
+  'The service was asleep and is starting now. Nothing was sent or saved. Please try again in about 3 minutes.';
 export const NETWORK_MESSAGE =
   'Could not reach the server. Check your internet connection and try again.';
 
@@ -20,6 +23,7 @@ interface ProblemLike {
 }
 
 const UNREACHABLE_TYPE = 'urn:sug:error:gateway-unreachable';
+const STARTING_TYPE = 'urn:sug:error:gateway-starting';
 
 /** Message for a non-OK response. `fallback` is used when the body has no usable text. */
 export function problemMessage(
@@ -27,6 +31,7 @@ export function problemMessage(
   data: ProblemLike | null | undefined,
   fallback: string,
 ): string {
+  if (data?.type === STARTING_TYPE) return SERVICE_STARTING_MESSAGE;
   if (data?.type === UNREACHABLE_TYPE || status === 502 || status === 503 || status === 504) {
     return SERVICE_OFFLINE_MESSAGE;
   }

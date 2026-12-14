@@ -1,5 +1,11 @@
 import { NextResponse } from 'next/server';
 import { rescopeRefreshCookie } from '../../../../lib/auth/cookie-path';
+import {
+  isConnectFailure,
+  markUpstreamUnreachable,
+  upstreamRetryInMs,
+} from '../../../../lib/api/upstream-breaker';
+import { gatewayDownResponse } from '../../../../lib/api/gateway-wake';
 
 const SUG_API_URL =
   process.env.SUG_API_URL || process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:3001';
@@ -19,6 +25,14 @@ export async function POST(request: Request) {
       );
     }
 
+    const retryInMs = upstreamRetryInMs();
+    if (retryInMs > 0) {
+      return gatewayDownResponse(request, {
+        title: 'Authentication Service Error',
+        detail: 'Authentication service was unreachable moments ago; not retried yet',
+        retryInMs,
+      });
+    }
     const apiRes = await fetch(`${SUG_API_URL}/api/v1/auth/refresh`, {
       method: 'POST',
       headers: {
@@ -37,7 +51,16 @@ export async function POST(request: Request) {
 
     return response;
   } catch (err: unknown) {
+    const code = (err instanceof Error ? (err.cause as { code?: string } | undefined) : undefined)
+      ?.code;
     const message = err instanceof Error ? err.message : 'Authentication service unreachable';
+    if (isConnectFailure(code)) {
+      markUpstreamUnreachable();
+      return gatewayDownResponse(request, {
+        title: 'Authentication Service Error',
+        detail: message,
+      });
+    }
     return NextResponse.json(
       {
         type: 'urn:sug:error:gateway-unreachable',

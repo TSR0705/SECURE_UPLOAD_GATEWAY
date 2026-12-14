@@ -1,5 +1,16 @@
 # Secure Upload Gateway - public entry point. Caddy obtains and renews the TLS certificate
 # (Let's Encrypt) for SUG_DOMAIN automatically and redirects HTTP to HTTPS.
+{
+	servers {
+		# Clients that send headers slowly or keep idle connections open cannot tie up the VM.
+		# Request bodies (uploads) are not time-limited here; their size is limited below.
+		timeouts {
+			read_header 15s
+			idle 2m
+		}
+	}
+}
+
 {$SUG_DOMAIN} {
 	encode zstd gzip
 

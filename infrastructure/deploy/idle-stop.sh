@@ -5,7 +5,8 @@
 #
 # "Used" = at least one request to /api/v1/ in Caddy's access log (health checks and random
 # internet scanners hitting other paths do not count). A deallocated VM costs nothing for
-# compute; start it again from the Azure portal (Virtual machines > sug-vm > Start) and the
+# compute. It starts again when someone uses the dashboard (if wake-on-request is set up, see
+# azure-wake-setup.sh) or from the Azure portal (Virtual machines > sug-vm > Start), and the
 # whole stack comes back by itself (every container has restart: unless-stopped).
 #
 # Permissions: the VM's system-assigned managed identity holds a custom role that allows only

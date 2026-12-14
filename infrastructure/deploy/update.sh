@@ -7,4 +7,7 @@ cd "$(dirname "$0")"
 git -C ../.. pull --ff-only
 docker compose build
 docker compose up -d
+# Free disk space taken by the images and build cache this update replaced (unused ones only).
+docker image prune -f >/dev/null
+docker builder prune -f --filter until=168h >/dev/null
 docker compose ps
