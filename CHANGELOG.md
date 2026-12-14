@@ -64,6 +64,14 @@ All notable changes to this project are documented here. The format follows
 
 ### Fixed
 
+- **Product page (`/welcome`), small fixes that keep the design** (14 Dec 2026): the main hero button now
+  opens sign-up instead of scrolling down the page, and sign-up buttons in the page body share one
+  label; on laptop screens up to 900 px high the hero is tightened and the scene scales with the
+  viewport height, so the gate and the hash check are on the first screen at 1366 × 768; text smaller
+  than 12 px was raised to 12 px (labels drawn inside the animated file icons still scale with the
+  scene); the "Archive and bulk imports" use case was removed because the `archives-strict` preset
+  cannot be created under the developer-beta file-size limit; the capability section now has a heading
+  element; the headline's text content has real spaces between words.
 - Sign-in and sign-up showed the proxy's raw text ("fetch failed (UND_ERR_CONNECT_TIMEOUT)") when the
   gateway server was down. They now say that the service is offline and that nothing was sent or
   saved; a failed network request gets its own message. Gateway messages (wrong password, validation,
@@ -117,6 +125,12 @@ All notable changes to this project are documented here. The format follows
 
 ### Changed
 
+- **Product page (`/welcome`) text cut by about a third** (14 Dec 2026), design unchanged: 1,861 words to
+  1,183, and paragraphs longer than 12 words from 30 to 3. Each section keeps its heading and one
+  short line; the seven steps have one line each and no code samples; capability cards have one line
+  each; the architecture section lost its three text columns; "Good to know" has two points. Added a
+  line of facts under the hero buttons and a "Learn more" link under the seven steps. The simulation
+  labels, the "not included today" line, status names and beta limits are kept.
 - **One logo everywhere.** The brand-kit symbol (`components/brand/sug-symbol.tsx`) replaces the old
   mark in the operator and console headers, navigation drawers, sign-in and sign-up pages and the
   404 page, and is the browser and home-screen icon (`app/icon.svg`, `app/apple-icon.png`).

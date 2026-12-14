@@ -164,7 +164,7 @@
   border-radius: 6px;
   color: var(--muted);
   font-family: var(--font-geist-mono), ui-monospace, monospace;
-  font-size: 11.5px;
+  font-size: 12px;
   letter-spacing: 0.02em;
   white-space: nowrap;
 }
@@ -177,7 +177,7 @@
   padding: 0 9px;
   border-radius: 999px;
   font-family: var(--font-geist-mono), ui-monospace, monospace;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.04em;
   white-space: nowrap;
@@ -403,14 +403,14 @@
   gap: 8px;
   color: var(--faint);
   font-family: var(--font-geist-mono), monospace;
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 .hash {
   overflow-wrap: anywhere;
   font-family: var(--font-geist-mono), monospace;
-  font-size: 11.5px;
+  font-size: 12px;
   line-height: 1.45;
   color: #6b6f69;
 }
@@ -467,7 +467,7 @@
 .figLabel {
   color: var(--faint);
   font-family: var(--font-geist-mono), monospace;
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
@@ -510,7 +510,7 @@
 }
 @media (min-width: 1024px) {
   .step {
-    min-height: 50vh;
+    min-height: 40vh;
     align-content: center;
     opacity: 0.32;
   }
@@ -653,7 +653,7 @@
 .compareKey {
   color: var(--faint);
   font-family: var(--font-geist-mono), monospace;
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.04em;
 }
 .mismatch {
@@ -681,7 +681,7 @@
   border-radius: 12px;
   text-align: center;
   font-family: var(--font-geist-mono), monospace;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--faint);
 }
 .bucket b {
@@ -697,7 +697,7 @@
 .arrow {
   color: var(--faint);
   font-family: var(--font-geist-mono), monospace;
-  font-size: 11px;
+  font-size: 12px;
   text-align: center;
 }
 
@@ -718,10 +718,10 @@
   background: rgba(13, 14, 14, 0.6);
   font-size: 13px;
 }
-.layers li span:last-child {
+.layers li span + span {
   color: var(--faint);
   font-family: var(--font-geist-mono), monospace;
-  font-size: 11px;
+  font-size: 12px;
   text-align: right;
 }
 
@@ -765,7 +765,7 @@
   border: 1px solid var(--line);
   border-radius: 10px;
   font-family: var(--font-geist-mono), monospace;
-  font-size: 10.5px;
+  font-size: 12px;
 }
 .envelope span {
   display: grid;
@@ -805,7 +805,7 @@
   border-radius: 10px;
   background: rgba(13, 14, 14, 0.7);
   font-family: var(--font-geist-mono), monospace;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--faint);
 }
 .block b {
@@ -954,12 +954,12 @@
 .logTime {
   color: var(--faint);
   font-family: var(--font-geist-mono), monospace;
-  font-size: 11.5px;
+  font-size: 12px;
 }
 .logDetail {
   color: var(--faint);
   font-family: var(--font-geist-mono), monospace;
-  font-size: 11.5px;
+  font-size: 12px;
   overflow-wrap: anywhere;
 }
 .logEmpty {
@@ -1042,7 +1042,7 @@
   background: #1b1d1b;
   color: var(--faint);
   font-family: var(--font-geist-mono), monospace;
-  font-size: 11.5px;
+  font-size: 12px;
   text-align: center;
   white-space: nowrap;
   overflow: hidden;
@@ -1081,7 +1081,7 @@
   background: rgba(223, 255, 131, 0.12);
   color: var(--lime);
   font-family: var(--font-geist-mono), monospace;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 /* ---------- Developers ---------- */
@@ -1218,7 +1218,7 @@
   gap: 10px;
   color: var(--faint);
   font-family: var(--font-geist-mono), monospace;
-  font-size: 10.5px;
+  font-size: 12px;
   line-height: 1.35;
   text-align: center;
 }
@@ -1290,7 +1290,7 @@
 .node small {
   color: var(--faint);
   font-family: var(--font-geist-mono), monospace;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.45;
 }
 .auditBar {
@@ -1305,31 +1305,6 @@
   background: var(--bg-deep);
   font-size: 13.5px;
   color: var(--muted);
-}
-.archFacts {
-  display: grid;
-  gap: 12px;
-  margin: 28px 0 0;
-  padding: 0;
-  list-style: none;
-}
-@media (min-width: 768px) {
-  .archFacts {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-.archFacts li {
-  padding-top: 14px;
-  border-top: 1px solid var(--line);
-  color: var(--muted);
-  font-size: 14px;
-}
-.archFacts b {
-  display: block;
-  margin-bottom: 4px;
-  color: var(--text);
-  font-family: var(--font-geist), sans-serif;
-  font-weight: 500;
 }
 
 /* ---------- Pricing ---------- */
@@ -1440,7 +1415,7 @@
   margin-bottom: 12px;
   color: var(--faint);
   font-family: var(--font-geist-mono), monospace;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 400;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -1541,7 +1516,6 @@
 }
 .word {
   display: inline-block;
-  margin-right: 0.23em;
   animation: wordIn 650ms var(--ease-out) var(--d, 0ms) backwards;
 }
 .enter {
@@ -1549,9 +1523,6 @@
 }
 .enterScene {
   animation: enterScene 900ms var(--ease-out) 150ms backwards;
-}
-.word:last-child {
-  margin-right: 0;
 }
 .trusted {
   background: linear-gradient(100deg, var(--lime) 0 42%, #ffffff 50%, var(--lime) 58% 100%);
@@ -1571,6 +1542,12 @@
 }
 .heroCopy .ctaRow {
   justify-content: center;
+}
+.heroFacts {
+  color: var(--muted);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 12.5px;
+  letter-spacing: 0.04em;
 }
 
 .beamPill {
@@ -1790,7 +1767,7 @@
   z-index: 2;
   color: var(--faint);
   font-family: var(--font-geist-mono), monospace;
-  font-size: clamp(9.5px, 0.85cqw, 11.5px);
+  font-size: clamp(12px, 1cqw, 12.5px);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   white-space: nowrap;
@@ -2205,7 +2182,7 @@
   border-radius: 10px;
   background: rgba(13, 14, 14, 0.88);
   font-family: var(--font-geist-mono), monospace;
-  font-size: clamp(10.5px, 1.5cqw, 12.5px);
+  font-size: clamp(12px, 1.5cqw, 13px);
   font-variant-ligatures: none;
   white-space: nowrap;
 }
@@ -2512,7 +2489,7 @@
   background: rgba(13, 14, 14, 0.9);
   color: var(--text);
   font-family: var(--font-geist-mono), monospace;
-  font-size: 11.5px;
+  font-size: 12px;
   white-space: nowrap;
 }
 .svt-ok {
@@ -2565,7 +2542,7 @@
   background: rgba(13, 14, 14, 0.9);
   color: var(--muted);
   font-family: var(--font-geist-mono), monospace;
-  font-size: 11px;
+  font-size: 12px;
   font-style: normal;
 }
 .svRules .svRuleHit {
@@ -2799,5 +2776,22 @@
   .shotScroll .shot {
     width: 720px;
     max-width: none;
+  }
+}
+
+/* Short laptop screens: tighten the hero and scale the scene with the viewport height so the
+   gate stays on the first screen. Taller screens are unchanged. */
+@media (min-width: 1024px) and (max-height: 900px) {
+  .hero {
+    padding-top: clamp(14px, 2.6vh, 28px);
+  }
+  .heroCopy {
+    gap: clamp(12px, 2vh, 20px);
+  }
+  .heroCopy .display {
+    font-size: clamp(2.45rem, min(4.75vw, 7.4vh), 4.3rem);
+  }
+  .sceneInner {
+    max-width: clamp(860px, calc((100vh - 400px) * 2.75), 1260px);
   }
 }

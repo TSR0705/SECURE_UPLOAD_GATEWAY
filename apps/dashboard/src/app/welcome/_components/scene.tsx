@@ -482,11 +482,7 @@ export function GatewayScene() {
       </div>
 
       <figcaption className={s.sceneCaption}>
-        <span id="scene-caption">
-          Illustration of the documented pipeline: allowed files are re-verified, encrypted and
-          promoted; blocked or suspicious files stay in quarantine. Nothing is uploaded on this
-          page.
-        </span>
+        <span id="scene-caption">Illustration. Nothing is uploaded on this page.</span>
         {!reduce && (
           <button
             type="button"

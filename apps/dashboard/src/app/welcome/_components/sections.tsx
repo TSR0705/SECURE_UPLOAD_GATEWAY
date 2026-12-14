@@ -16,10 +16,7 @@ export function UseCases() {
               Anywhere a user can hand your system a file.
             </h2>
           </div>
-          <p className={s.body}>
-            Each project chooses a policy preset. The preset decides which names, types and sizes
-            are accepted before analysis even starts.
-          </p>
+          <p className={s.body}>Each project picks a policy preset.</p>
         </Reveal>
         <ul className={s.uses}>
           {USE_CASES.map((u, i) => (
@@ -53,10 +50,7 @@ export function Architecture() {
               Separate zones. Separate identities. One audit trail.
             </h2>
           </div>
-          <p className={s.body}>
-            Untrusted bytes, the code that analyses them and the storage your application trusts are
-            kept apart. Each service has its own credentials and can do only its own job.
-          </p>
+          <p className={s.body}>Each service has its own credentials and one job.</p>
         </Reveal>
 
         <figure style={{ margin: 0 }} aria-labelledby="arch-caption">
@@ -69,11 +63,11 @@ export function Architecture() {
               <div className={s.archNodes}>
                 <div className={s.node}>
                   <b>Your application</b>
-                  <small>API key (HMAC-stored, scoped)</small>
+                  <small>scoped API key</small>
                 </div>
                 <div className={s.node}>
                   <b>End user&rsquo;s file</b>
-                  <small>single-use EdDSA upload token</small>
+                  <small>single-use upload token</small>
                 </div>
               </div>
             </div>
@@ -90,7 +84,7 @@ export function Architecture() {
               <div className={s.archNodes}>
                 <div className={s.node}>
                   <b>Gateway API</b>
-                  <small>policy pre-check · writes quarantine only</small>
+                  <small>writes quarantine only</small>
                 </div>
                 <div className={s.node}>
                   <b>Quarantine bucket</b>
@@ -98,11 +92,11 @@ export function Architecture() {
                 </div>
                 <div className={s.node}>
                   <b>Scanner</b>
-                  <small>format · archive · ClamAV · YARA-X · no internet route</small>
+                  <small>ClamAV · YARA-X · no internet route</small>
                 </div>
                 <div className={s.node}>
                   <b>Decision engine</b>
-                  <small>R1–R7 · pure function · fail-closed</small>
+                  <small>R1–R7 · fail-closed</small>
                 </div>
               </div>
             </div>
@@ -119,47 +113,26 @@ export function Architecture() {
               <div className={s.archNodes}>
                 <div className={s.node}>
                   <b>Promoter</b>
-                  <small>re-read exact version · re-hash · encrypt</small>
+                  <small>re-read · re-hash · encrypt</small>
                 </div>
                 <div className={s.node}>
                   <b>Clean bucket</b>
-                  <small>AES-256-GCM objects · create-only writes</small>
+                  <small>AES-256-GCM · create-only</small>
                 </div>
               </div>
             </div>
           </div>
           <div className={s.auditBar}>
             <span className={`${s.status} ${s['s-lime']}`}>audit</span>
-            <span>
-              Every service appends to one hash-chained, append-only log with signed checkpoints.
-            </span>
+            <span>One hash-chained, append-only log for every service.</span>
           </div>
           <figcaption id="arch-caption" className={s.note} style={{ marginTop: 12 }}>
-            FIG. 03 — Simplified. Full diagrams in the{' '}
+            Simplified.{' '}
             <a href={DOCS.architecture} style={{ textDecoration: 'underline' }}>
-              system architecture
-            </a>{' '}
-            document.
+              Learn more: system architecture
+            </a>
           </figcaption>
         </figure>
-
-        <ul className={s.archFacts}>
-          <li>
-            <b>Least privilege in the database</b>
-            Six database roles and row-level security; customer writes go through functions that
-            re-check membership.
-          </li>
-          <li>
-            <b>Per-service identities</b>
-            Separate cloud roles on AWS; the single-VM beta uses separate Docker secrets and
-            internal networks.
-          </li>
-          <li>
-            <b>Tenant isolation</b>
-            Organisations, projects and keys are scoped; cross-tenant access is covered by
-            integration tests.
-          </li>
-        </ul>
       </div>
     </section>
   );
@@ -176,10 +149,7 @@ export function Pricing() {
               Free while in developer beta.
             </h2>
           </div>
-          <p className={s.body}>
-            One plan today: the developer beta. It is free, with the limits below. Paid plans and
-            billing do not exist yet.
-          </p>
+          <p className={s.body}>One plan today. Paid plans do not exist yet.</p>
         </Reveal>
         <div className={s.plans}>
           <article className={`${s.plan} ${s.planCurrent}`}>
@@ -202,12 +172,10 @@ export function Pricing() {
           <div className={s.planNotes}>
             <h3 className={s.h3}>Good to know</h3>
             <ul className={s.planList}>
-              <li>No payment details are asked for: there is no billing yet.</li>
-              <li>Limits apply per organisation; the developer console shows your usage.</li>
-              <li>The beta comes without an SLA, support guarantee or certification.</li>
+              <li>No card needed: there is no billing yet.</li>
               <li>
                 <span>
-                  What is and is not implemented is listed in the{' '}
+                  No SLA or certification yet. See the{' '}
                   <a href={DOCS.limitations} className={s.inlineLink}>
                     known limitations
                   </a>
@@ -236,7 +204,7 @@ export function Closing() {
         </p>
         <div className={s.ctaRow} style={{ position: 'relative' }}>
           <Link href="/console/signup" className={`${s.btn} ${s.btnDark}`}>
-            Start in the developer beta <ArrowRight size={16} aria-hidden />
+            Create a free account <ArrowRight size={16} aria-hidden />
           </Link>
           <a
             href={DOCS.quickstart}

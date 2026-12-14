@@ -41,7 +41,6 @@ export interface Stage {
   id: string;
   title: string;
   body: string;
-  code: string;
   status: string;
   tone: Tone;
   /** Audit action written at this step (real action names), or '' when none. */
@@ -52,63 +51,56 @@ export interface Stage {
 export const STAGES: Stage[] = [
   {
     id: 'session',
-    title: 'Your server opens an upload session',
-    body: 'Before a single byte is sent, the project’s policy checks the file name, declared type and size. A refused file never reaches storage. An accepted one gets a single-use, short-lived upload token.',
-    code: 'POST /api/v1/upload/session\n→ 201 { sessionId, uploadToken }',
+    title: 'Open an upload session',
+    body: 'Name, type and size are checked before any byte is sent.',
     status: 'CREATED',
     tone: 'neutral',
     event: 'upload_session.created',
   },
   {
     id: 'quarantine',
-    title: 'Bytes land in quarantine, never in trusted storage',
-    body: 'The upload streams into a separate quarantine bucket. The gateway computes SHA-256 on the server and records the storage version of exactly what it received.',
-    code: 'PUT /api/v1/upload/{sessionId}\n→ 202 { fileId, sha256 }   status: QUARANTINED',
+    title: 'Land in quarantine',
+    body: 'Bytes land in a separate bucket, never in trusted storage.',
     status: 'QUARANTINED',
     tone: 'warning',
     event: 'upload.completed',
   },
   {
     id: 'analysis',
-    title: 'Layered analysis of the stored object',
-    body: 'Magic bytes against extension and MIME type, PDF active content, Office macros and external links, image trailing data, ZIP polyglots and archive limits, then ClamAV signatures and YARA-X rules.',
-    code: 'checks: format · archive · clamav · yara-x\nstatus: SCANNING → SCANNED',
+    title: 'Analyse in layers',
+    body: 'Format checks, ClamAV and YARA-X examine the stored file.',
     status: 'SCANNING',
     tone: 'info',
     event: 'scan.completed',
   },
   {
     id: 'decision',
-    title: 'A deterministic, fail-closed decision',
-    body: 'Rules R1–R7 run in a fixed order. A threat outranks a scanner error; a missing required check or an error never becomes ALLOW. Every decision records the rule that fired.',
-    code: 'decision: ALLOW   rule: R7   reason: ALL_CHECKS_PASSED',
+    title: 'Decide by fixed rules',
+    body: 'Fixed rules decide. An error never becomes ALLOW.',
     status: 'SCANNED',
     tone: 'info',
     event: 'decision.created',
   },
   {
     id: 'verify',
-    title: 'Exact-artifact verification before promotion',
-    body: 'The promoter re-reads the exact storage version the decision was bound to — never “latest” — and recomputes SHA-256 and size. Any difference rejects the promotion and blocks the file.',
-    code: 'sha256(reread) == decision.sha256   ✓\nsize(reread)   == decision.size     ✓',
+    title: 'Verify the exact bytes',
+    body: 'The exact bytes are re-read and hashed again.',
     status: 'PROMOTING',
     tone: 'info',
     event: '',
   },
   {
     id: 'encrypt',
-    title: 'Encrypted with a key for this file only',
-    body: 'AES-256-GCM envelope encryption with a per-file data key. The file’s identity is bound into the authenticated data, so a ciphertext cannot be swapped onto another file.',
-    code: 'envelope: SUG1   cipher: AES-256-GCM   key: per-file',
+    title: 'Encrypt per file',
+    body: 'Each file gets its own key.',
     status: 'PROMOTING',
     tone: 'info',
     event: '',
   },
   {
     id: 'trusted',
-    title: 'Written once into trusted storage',
-    body: 'The encrypted object is written with a create-only condition, the status becomes PROMOTED and the event is appended to the hash-chained audit log. Only now may your application use the file.',
-    code: 'putIfAbsent objects/<app>/<file>\nstatus: PROMOTED   audit: FILE_PROMOTED',
+    title: 'Promote to trusted storage',
+    body: 'Written once. Only now can your app use it.',
     status: 'PROMOTED',
     tone: 'success',
     event: 'FILE_PROMOTED',
@@ -317,7 +309,7 @@ export const SAMPLES: Sample[] = [
 
 export const CODE = {
   curl: [
-    { t: 'c', v: '# 1. Open a session: the policy checks name, type and size first\n' },
+    { t: 'c', v: '# 1. Open a session\n' },
     { t: 'p', v: 'curl -s -X POST "$SUG_URL/api/v1/upload/session" \\\n' },
     { t: 'p', v: '  -H "authorization: Bearer $SUG_KEY" -H "content-type: application/json" \\\n' },
     { t: 'p', v: "  -d '{" },
@@ -330,11 +322,11 @@ export const CODE = {
       t: 'p',
       v: 'SID=$(jq -r .sessionId session.json); TOKEN=$(jq -r .uploadToken session.json)\n\n',
     },
-    { t: 'c', v: '# 2. Stream the bytes with the single-use upload token (lands in quarantine)\n' },
+    { t: 'c', v: '# 2. Stream the bytes into quarantine\n' },
     { t: 'p', v: 'curl -s -X PUT "$SUG_URL/api/v1/upload/$SID" \\\n' },
     { t: 'p', v: '  -H "authorization: Bearer $TOKEN" -H "content-type: application/pdf" \\\n' },
     { t: 'p', v: '  --data-binary @report.pdf\n\n' },
-    { t: 'c', v: '# 3. Poll until a terminal status\n' },
+    { t: 'c', v: '# 3. Poll for the result\n' },
     {
       t: 'p',
       v: 'curl -s "$SUG_URL/api/v1/upload/$SID/status" -H "authorization: Bearer $SUG_KEY"\n',
@@ -392,22 +384,17 @@ export const CODE = {
 export const USE_CASES = [
   {
     title: 'Products that accept documents from customers',
-    body: 'Invoices, statements, contracts and forms uploaded by users before your workers parse them.',
+    body: 'Invoices, statements, contracts and forms.',
     tags: ['documents preset', 'PDF · TXT · CSV · DOCX · XLSX'],
   },
   {
     title: 'Profile pictures and user images',
-    body: 'Images checked for type mismatches and trailing data before they are served to other users.',
+    body: 'Checked before other users see them.',
     tags: ['images-only preset', 'JPG · PNG · WEBP · GIF'],
   },
   {
-    title: 'Archive and bulk imports',
-    body: 'ZIP or TAR imports with limits on size, compression ratio, entry count, depth and path traversal.',
-    tags: ['archives-strict preset', 'ZIP · TAR · GZ'],
-  },
-  {
     title: 'Teams that must show what happened to a file',
-    body: 'Each file has its findings, the rule that decided and a hash-chained audit trail you can verify.',
+    body: 'Findings, the deciding rule and an audit trail you can verify.',
     tags: ['GET /api/v1/audit/verify', 'operator dashboard'],
   },
 ];

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import s from '../welcome.module.css';
-import { FAILURE_PATHS, STAGES } from './content';
+import { DOCS, FAILURE_PATHS, STAGES } from './content';
 import { Reveal } from './fx';
 import { StoryVisual } from './story-visual';
 
@@ -33,11 +33,7 @@ export function Pipeline() {
               Seven steps. No shortcuts to trusted storage.
             </h2>
           </div>
-          <p className={s.body}>
-            Uploading a file does not make it trusted. It becomes trusted only after analysis, a
-            recorded decision and a check that the bytes being promoted are exactly the bytes that
-            were analysed.
-          </p>
+          <p className={s.body}>Uploading a file does not make it trusted.</p>
         </Reveal>
 
         <div className={s.story}>
@@ -59,7 +55,6 @@ export function Pipeline() {
                   {st.title}
                 </h3>
                 <p className={s.body}>{st.body}</p>
-                <code className={s.code}>{st.code}</code>
                 <div className={s.stepMobileState}>
                   <span className={`${s.status} ${s[`s-${st.tone}`]}`}>{st.status}</span>
                   {st.event && <span className={s.chip}>{st.event}</span>}
@@ -78,16 +73,18 @@ export function Pipeline() {
                         </li>
                       ))}
                     </ul>
-                    <p className={s.note}>
-                      The file stays in quarantine. A file held IN_REVIEW can be promoted only after
-                      an operator&rsquo;s recorded review allows it.
-                    </p>
+                    <p className={s.note}>The file stays in quarantine.</p>
                   </div>
                 )}
               </li>
             ))}
           </ol>
         </div>
+        <p className={s.note} style={{ marginTop: 16 }}>
+          <a href={DOCS.architecture} style={{ textDecoration: 'underline' }}>
+            Learn more: how the pipeline works
+          </a>
+        </p>
       </div>
     </section>
   );

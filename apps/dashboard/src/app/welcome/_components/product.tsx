@@ -91,10 +91,7 @@ export function Product() {
               See every decision your files received.
             </h2>
           </div>
-          <p className={s.body}>
-            A developer console for your projects and keys, and an operator dashboard for review and
-            audit. Shown here as real screenshots from a local run with test data.
-          </p>
+          <p className={s.body}>Real screenshots from a test run.</p>
         </Reveal>
 
         <div className={s.tabs} role="tablist" aria-label="Product screens" onKeyDown={onKey}>

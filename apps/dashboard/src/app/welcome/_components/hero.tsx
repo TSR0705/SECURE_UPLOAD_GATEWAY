@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import s from '../welcome.module.css';
-import { DOCS } from './content';
 import { GatewayScene } from './scene';
 
 const LINE_1 = ['Secure', 'file', 'uploads.'];
@@ -10,17 +9,11 @@ const LINE_2 = ['Verified', 'before', 'they', 'become'];
 const MARQUEE = [
   'PDF active content',
   'Office macros',
-  'External relationships',
-  'Magic bytes vs. extension',
-  'ZIP polyglots',
   'Archive bombs',
-  'Path traversal',
-  'Image trailing data',
+  'Magic bytes vs. extension',
   'ClamAV signatures',
   'YARA-X rules',
   'SHA-256 re-verification',
-  'AES-256-GCM per file',
-  'Hash-chained audit',
 ];
 
 export function Hero() {
@@ -45,14 +38,14 @@ export function Hero() {
     <section className={s.hero} id="top" aria-labelledby="hero-title">
       <div className={`${s.container} ${s.heroCopy}`}>
         <div className={s.enter} style={enter(0)}>
-          <Link href="/console/signup" className={s.beamPill}>
+          <a href="#pricing" className={s.beamPill}>
             <span className={s.beamDot} />
             Developer beta is open
             <span className={s.beamSep} />
             <span className={s.beamCta}>
-              Create a free account <ArrowRight size={13} aria-hidden />
+              See what is free <ArrowRight size={13} aria-hidden />
             </span>
-          </Link>
+          </a>
         </div>
 
         <h1
@@ -61,33 +54,28 @@ export function Hero() {
           aria-label="Secure file uploads. Verified before they become trusted."
         >
           <span className={s.displayLine} aria-hidden="true">
-            {LINE_1.map((w) => word(w))}
-          </span>
+            {LINE_1.flatMap((w, k) => (k ? [' ', word(w)] : [word(w)]))}
+          </span>{' '}
           <span className={`${s.displayLine} ${s.displayMuted}`} aria-hidden="true">
-            {LINE_2.map((w) => word(w))}
+            {LINE_2.flatMap((w, k) => (k ? [' ', word(w)] : [word(w)]))}{' '}
             {word('trusted.', s.trusted)}
           </span>
         </h1>
 
         <p className={s.lead}>
-          A controlled gateway between user uploads and the storage your application trusts. Every
-          file is quarantined, analysed, decided by fixed rules and re-verified byte for byte before
-          promotion.
+          Every upload is quarantined, checked and re-verified byte for byte before your app can use
+          it.
         </p>
 
         <div className={s.ctaRow}>
-          <a href="#developers" className={`${s.btn} ${s.btnPrimary} ${s.btnShine}`}>
-            Explore the developer workflow <ArrowRight size={16} aria-hidden />
-          </a>
-          <a
-            href={DOCS.quickstart}
-            className={`${s.btn} ${s.btnGhost}`}
-            target="_blank"
-            rel="noreferrer"
-          >
-            Read the documentation
+          <Link href="/console/signup" className={`${s.btn} ${s.btnPrimary} ${s.btnShine}`}>
+            Create a free account <ArrowRight size={16} aria-hidden />
+          </Link>
+          <a href="#developers" className={`${s.btn} ${s.btnGhost}`}>
+            Explore the developer workflow
           </a>
         </div>
+        <p className={s.heroFacts}>Free beta · three API calls · no card</p>
       </div>
 
       <div className={s.enterScene}>
@@ -96,8 +84,8 @@ export function Hero() {
 
       <div className={s.marquee} aria-label="What the gateway checks">
         <div className={s.marqueeTrack}>
-          {[0, 1].map((dup) => (
-            <ul key={dup} aria-hidden={dup === 1}>
+          {[0, 1, 2, 3].map((dup) => (
+            <ul key={dup} aria-hidden={dup > 0}>
               {MARQUEE.map((m) => (
                 <li key={m}>{m}</li>
               ))}

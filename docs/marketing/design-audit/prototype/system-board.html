@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>SUG proposed visual system (prototype board)</title>
+    <style>
+      @font-face {
+        font-family: 'Geist';
+        src: url('../../../../apps/dashboard/src/app/welcome/fonts/Geist-Variable.woff2')
+          format('woff2');
+        font-weight: 100 900;
+      }
+      @font-face {
+        font-family: 'Geist Mono';
+        src: url('../../../../apps/dashboard/src/app/welcome/fonts/GeistMono-Variable.woff2')
+          format('woff2');
+        font-weight: 100 900;
+      }
+      :root {
+        --bg: #101110;
+        --deep: #0d0e0e;
+        --surface: #191b19;
+        --raised: #222522;
+        --line: #292c28;
+        --line-2: #3a3e38;
+        --text: #f4f5f1;
+        --muted: #a0a39c;
+        --lime: #dfff83;
+        --ink: #101110;
+        --paper: #f4f5f1;
+        --ok: #24c875;
+        --warn: #e8b84c;
+        --crit: #ef5555;
+        --info: #5b9bf3;
+        --sans: 'Geist', system-ui, sans-serif;
+        --mono: 'Geist Mono', ui-monospace, monospace;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font: 400 17px/1.5 var(--sans);
+        -webkit-font-smoothing: antialiased;
+        width: 1600px;
+        padding: 56px 64px 64px;
+      }
+      h1 {
+        font: 500 40px/1.05 var(--sans);
+        letter-spacing: -0.03em;
+        margin: 0 0 6px;
+      }
+      h1 + p {
+        color: var(--muted);
+        margin: 0 0 40px;
+      }
+      h2 {
+        font: 500 13px/1 var(--mono);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--lime);
+        margin: 0 0 18px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1.15fr 1fr;
+        gap: 28px;
+      }
+      .box {
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 28px;
+        background: var(--surface);
+      }
+      .sw {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 10px;
+      }
+      .sw div {
+        border-radius: 12px;
+        height: 92px;
+        padding: 10px;
+        font: 500 13px/1.3 var(--mono);
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        border: 1px solid var(--line-2);
+      }
+      .sw small {
+        font: 400 13px/1.2 var(--mono);
+        opacity: 0.75;
+      }
+      .st {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+        margin-top: 10px;
+      }
+      .st div {
+        border-radius: 12px;
+        height: 56px;
+        padding: 0 12px;
+        font: 500 13px/1 var(--mono);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        border: 1px solid var(--line-2);
+        background: var(--deep);
+      }
+      .st i {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+      }
+      .ty div {
+        display: grid;
+        grid-template-columns: 120px 1fr;
+        align-items: baseline;
+        gap: 16px;
+        padding: 9px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .ty div:last-child {
+        border: 0;
+      }
+      .ty span {
+        font: 400 13px/1 var(--mono);
+        color: var(--muted);
+      }
+      .row {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        height: 48px;
+        padding: 0 22px;
+        border-radius: 12px;
+        font: 500 15px/1 var(--sans);
+        border: 1px solid transparent;
+      }
+      .p {
+        background: var(--lime);
+        color: var(--ink);
+      }
+      .g {
+        border-color: var(--line-2);
+      }
+      .k {
+        background: var(--paper);
+        color: var(--ink);
+      }
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        height: 28px;
+        padding: 0 12px;
+        border-radius: 999px;
+        font: 500 13px/1 var(--mono);
+        border: 1px solid var(--line-2);
+        color: var(--muted);
+      }
+      .pill::before {
+        content: '';
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: currentColor;
+      }
+      .rad {
+        display: flex;
+        gap: 14px;
+      }
+      .rad div {
+        width: 92px;
+        height: 64px;
+        border: 1.5px solid var(--lime);
+        display: grid;
+        place-items: center;
+        font: 500 13px/1 var(--mono);
+        color: var(--muted);
+      }
+      .sp {
+        display: flex;
+        gap: 10px;
+        align-items: flex-end;
+      }
+      .sp div {
+        background: var(--lime);
+        width: 18px;
+        opacity: 0.85;
+      }
+      .sp span {
+        font: 400 13px/1 var(--mono);
+        color: var(--muted);
+        margin-right: 10px;
+      }
+      .rules {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: grid;
+        gap: 10px;
+        font-size: 15px;
+        color: var(--muted);
+      }
+      .rules b {
+        color: var(--text);
+        font-weight: 500;
+      }
+      .card {
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        background: var(--deep);
+        padding: 22px;
+      }
+      .card b {
+        display: block;
+        font: 500 20px/1.2 var(--sans);
+        margin: 10px 0 6px;
+      }
+      .card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 15px;
+      }
+      .k2 {
+        font: 500 13px/1 var(--mono);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--lime);
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Proposed visual system</h1>
+    <p>
+      One typeface family plus its mono, seven sizes, four radii, one accent. Status colours appear
+      only on product states.
+    </p>
+    <div class="grid">
+      <div class="box">
+        <h2>Colour roles</h2>
+        <div class="sw">
+          <div style="background: #101110">Background<small>#101110</small></div>
+          <div style="background: #0d0e0e">Deep<small>#0D0E0E</small></div>
+          <div style="background: #191b19">Surface<small>#191B19</small></div>
+          <div style="background: #222522">Raised<small>#222522</small></div>
+          <div style="background: #f4f5f1; color: #101110">Text / paper<small>#F4F5F1</small></div>
+          <div style="background: #dfff83; color: #101110">Lime accent<small>#DFFF83</small></div>
+        </div>
+        <div class="st">
+          <div><i style="background: #24c875"></i>Success #24C875</div>
+          <div><i style="background: #e8b84c"></i>Review #E8B84C</div>
+          <div><i style="background: #ef5555"></i>Blocked #EF5555</div>
+          <div><i style="background: #5b9bf3"></i>Processing #5B9BF3</div>
+        </div>
+        <ul class="rules" style="margin-top: 22px">
+          <li>
+            <b>Lime means one thing:</b> the primary action and the verified / trusted state. Never
+            decoration.
+          </li>
+          <li><b>Secondary text #A0A39C</b> on #101110 is 7.4 : 1. No text below that contrast.</li>
+          <li><b>One light band</b> (#F4F5F1) per page, for the product screenshots.</li>
+        </ul>
+      </div>
+      <div class="box ty">
+        <h2>Type scale (Geist + Geist Mono)</h2>
+        <div>
+          <span>72 / 1.0 / 500</span
+          ><b style="font: 500 72px/1 var(--sans); letter-spacing: -0.045em">Display</b>
+        </div>
+        <div>
+          <span>56 / 1.04 / 500</span
+          ><b style="font: 500 56px/1.04 var(--sans); letter-spacing: -0.035em">Section title</b>
+        </div>
+        <div>
+          <span>40 / 1.08 / 500</span
+          ><b style="font: 500 40px/1.08 var(--sans); letter-spacing: -0.03em">State headline</b>
+        </div>
+        <div>
+          <span>28 / 1.14 / 500</span
+          ><b style="font: 500 28px/1.14 var(--sans); letter-spacing: -0.025em">Card title</b>
+        </div>
+        <div>
+          <span>17 / 1.55 / 400</span
+          ><b style="font: 400 17px/1.55 var(--sans)">Body text for paragraphs and leads.</b>
+        </div>
+        <div>
+          <span>15 / 1.5 / 400</span
+          ><b style="font: 400 15px/1.5 var(--sans); color: var(--muted)"
+            >Supporting text, buttons, navigation.</b
+          >
+        </div>
+        <div>
+          <span>13 mono / 500</span
+          ><b
+            style="
+              font: 500 13px/1.4 var(--mono);
+              letter-spacing: 0.08em;
+              text-transform: uppercase;
+              color: var(--muted);
+            "
+            >Labels, statuses, data · smallest size</b
+          >
+        </div>
+      </div>
+      <div class="box">
+        <h2>Components</h2>
+        <div class="row">
+          <span class="btn p">Start free →</span><span class="btn g">See how it works</span
+          ><span class="btn k">Read the quick start</span>
+        </div>
+        <div class="row" style="margin-top: 18px">
+          <span class="pill" style="color: #dfff83; border-color: #7d8f4a">PROMOTED</span
+          ><span class="pill" style="color: #f58a8a; border-color: #8a3a3a">BLOCKED</span
+          ><span class="pill" style="color: #e8b84c; border-color: #86692b">IN_REVIEW</span
+          ><span class="pill" style="color: #8bb8f7; border-color: #35598d">SCANNING</span
+          ><span class="pill">QUARANTINED</span>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 22px">
+          <div class="card">
+            <span class="k2">Verify</span><b>Proof card</b>
+            <p>One claim, one piece of evidence. No decorative micro-UI.</p>
+          </div>
+          <div
+            class="card"
+            style="background: var(--paper); color: var(--ink); border-color: var(--paper)"
+          >
+            <span class="k2" style="color: #4a4e47">Product</span><b>Light band</b>
+            <p style="color: #4a4e47">
+              Dark screenshots sit on paper so they separate from the page.
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="box">
+        <h2>Shape, space and motion</h2>
+        <div class="rad">
+          <div style="border-radius: 6px">6 chip</div>
+          <div style="border-radius: 12px">12 control</div>
+          <div style="border-radius: 20px">20 card</div>
+          <div style="border-radius: 999px">pill</div>
+        </div>
+        <div class="sp" style="margin-top: 26px">
+          <div style="height: 8px"></div>
+          <span>8</span>
+          <div style="height: 16px"></div>
+          <span>16</span>
+          <div style="height: 24px"></div>
+          <span>24</span>
+          <div style="height: 40px"></div>
+          <span>40</span>
+          <div style="height: 56px"></div>
+          <span>56</span>
+          <div style="height: 96px"></div>
+          <span>section 72–128</span>
+        </div>
+        <ul class="rules" style="margin-top: 26px">
+          <li>
+            <b>Grid:</b> 1200 px content, 12 columns, 24 px gutters; phones 20 px side margin.
+          </li>
+          <li>
+            <b>Motion:</b> movement means a state change. 160 ms for controls, 320 ms for state
+            changes, one 14 s hero loop.
+          </li>
+          <li>
+            <b>Off-screen animation pauses.</b> Reduced-motion users get the final verified frame.
+          </li>
+          <li><b>Touch targets:</b> 44 px minimum on phones.</li>
+        </ul>
+      </div>
+    </div>
+  </body>
+</html>

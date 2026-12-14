@@ -55,36 +55,22 @@ export function Developers() {
               <li>
                 <div>
                   <b>Create a project and an API key</b>
-                  <p>
-                    Sign up in the developer console, pick a policy preset, create a key with upload
-                    and read scopes.
-                  </p>
                 </div>
               </li>
               <li>
                 <div>
                   <b>Open a session, stream the bytes</b>
-                  <p>
-                    The policy checks name, type and size first; the bytes go to quarantine with a
-                    single-use token.
-                  </p>
                 </div>
               </li>
               <li>
                 <div>
                   <b>Wait for a terminal status</b>
-                  <p>
-                    PROMOTED means stored encrypted. BLOCKED, IN_REVIEW and ERROR mean: do not use
-                    the file.
-                  </p>
+                  <p>BLOCKED, IN_REVIEW and ERROR mean: do not use the file.</p>
                 </div>
               </li>
               <li>
                 <div>
                   <b>Download only promoted files</b>
-                  <p>
-                    Files are decrypted and verified before they are returned to your application.
-                  </p>
                 </div>
               </li>
             </ol>
@@ -147,8 +133,8 @@ export function Developers() {
               </code>
             </pre>
             <p className={s.note} style={{ padding: '0 20px 18px' }}>
-              <code className={s.mono}>@sug/sdk</code> is a workspace package and is not published
-              to npm yet. There are no webhooks: poll the status endpoint.
+              <code className={s.mono}>@sug/sdk</code> is not on npm yet. No webhooks: poll the
+              status endpoint.
             </p>
           </div>
         </div>

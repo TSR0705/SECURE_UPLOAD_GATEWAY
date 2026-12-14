@@ -70,10 +70,7 @@ export function Simulation() {
               Four files. Four documented outcomes.
             </h2>
           </div>
-          <p className={s.body}>
-            Pick a sample and run it. This is a simulation in your browser: nothing is uploaded or
-            scanned. Each outcome follows the behaviour documented and tested in the repository.
-          </p>
+          <p className={s.body}>Pick a file and run it. A simulation: nothing is uploaded.</p>
         </Reveal>
 
         <div className={s.sim}>
@@ -113,9 +110,6 @@ export function Simulation() {
               )}
               {running ? 'Running…' : shown > 0 ? 'Run again' : 'Run simulation'}
             </button>
-            <p className={s.note}>
-              Simulation only. The real gateway runs these checks on your server.
-            </p>
           </div>
 
           <div className={s.simMain}>
