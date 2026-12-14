@@ -109,8 +109,12 @@ try {
   // ------------------------------------------------------------ A: discover and register
   const a = await (await browser.newContext({ viewport: { width: 1360, height: 900 } })).newPage();
   await a.goto(`${WEB}/`);
-  await a.waitForURL(/\/welcome$/, { timeout: 30000 });
-  record('J1 / redirects a visitor to the public product page', a.url().endsWith('/welcome'));
+  await a.getByRole('heading', { level: 1 }).waitFor({ timeout: 30000 });
+  record(
+    'J1 / shows a visitor the public product page',
+    new URL(a.url()).pathname === '/' &&
+      /Secure file uploads/.test(await a.getByRole('heading', { level: 1 }).textContent()),
+  );
   await shot(a, '01-landing');
 
   await a.getByRole('link', { name: 'Get started', exact: true }).click();

@@ -20,3 +20,6 @@ docs/decision-register.md
 docs/risk-register.md
 docs/research-hypotheses.md
 docs/scope-and-boundaries.md
+
+# Search Console verification file: Google checks its exact content
+apps/dashboard/public/google*.html

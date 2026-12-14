@@ -9,7 +9,7 @@ export default function NotFound() {
       className="flex min-h-dvh w-full flex-col items-center justify-center gap-6 bg-[#0b0c0b] bg-dotted-grid p-4 text-neutral-100"
     >
       <Link
-        href="/welcome"
+        href="/"
         className="flex min-h-10 items-center gap-3 rounded-lg px-2 text-base font-semibold tracking-tight text-white"
       >
         <SugSymbol size={32} />

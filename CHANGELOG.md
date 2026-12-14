@@ -7,6 +7,16 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- **Search engine setup for the public site** (14 Dec 2026): the site root `/` now serves the product page
+  as a static page (it answered HTTP 200 with the operator-console title, a loading screen and a
+  one-second refresh to `/welcome`); operators with a session cookie are still sent to `/overview`
+  (`src/proxy.ts`). Added `robots.txt` and `sitemap.xml`, a canonical URL (`/`, also used by
+  `/welcome`), page title and description, Open Graph and X preview tags with a generated preview
+  image, JSON-LD (`WebSite`, `SoftwareApplication`), the Google Search Console verification tag and
+  file, and `X-Robots-Tag: noindex` on the dashboard, console, sign-in pages and API. The Google Fonts
+  stylesheet of the dashboard is loaded only by the dashboard, console and sign-in pages, so the product
+  page has no render-blocking third-party CSS. The site origin is `https://sug-dashboard.vercel.app`
+  (override with `NEXT_PUBLIC_SITE_URL`).
 - **Single-VM deployment kit** (`infrastructure/deploy`): Docker Compose with Caddy as the only public
   service, internal networks for PostgreSQL, MinIO and the scanner, generated Docker secrets, backup,
   update, admin-creation and smoke-test scripts, and an idle self-stop timer for Azure VMs. Documented in

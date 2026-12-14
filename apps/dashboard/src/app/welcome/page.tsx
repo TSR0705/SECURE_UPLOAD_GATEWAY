@@ -9,6 +9,7 @@ import { Simulation } from './_components/simulation';
 import { Product } from './_components/product';
 import { Developers } from './_components/developers';
 import { Architecture, Closing, Footer, Pricing, UseCases } from './_components/sections';
+import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from '../../lib/site';
 
 /*
  * Public product page. Design record: docs/marketing/ (audit, research, creative direction).
@@ -36,9 +37,52 @@ const inter = localFont({
 });
 
 export const metadata: Metadata = {
-  title: 'Secure Upload Gateway — file uploads, verified before they become trusted',
-  description:
-    'A gateway that quarantines every uploaded file, analyses it in layers, decides by fixed rules and re-verifies the exact bytes before promoting them to the storage your application trusts.',
+  title: { absolute: SITE_TITLE },
+  description: SITE_DESCRIPTION,
+  // The page is served at "/" and at "/welcome"; "/" is the one to index.
+  alternates: { canonical: '/' },
+  openGraph: {
+    type: 'website',
+    url: '/',
+    siteName: SITE_NAME,
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    locale: 'en_US',
+    images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: SITE_TITLE }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: ['/twitter-image'],
+  },
+};
+
+// Structured data: only facts that are true today (free developer beta, web API, no ratings).
+const JSON_LD = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE_URL}/#website`,
+      url: `${SITE_URL}/`,
+      name: SITE_NAME,
+      alternateName: 'SUG',
+    },
+    {
+      '@type': 'SoftwareApplication',
+      '@id': `${SITE_URL}/#software`,
+      name: SITE_NAME,
+      alternateName: 'SUG',
+      url: `${SITE_URL}/`,
+      description: SITE_DESCRIPTION,
+      applicationCategory: 'SecurityApplication',
+      operatingSystem: 'Web',
+      image: `${SITE_URL}/opengraph-image`,
+      isAccessibleForFree: true,
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    },
+  ],
 };
 
 export default function WelcomePage() {
@@ -47,6 +91,11 @@ export default function WelcomePage() {
       <a href="#main" className={s.skip}>
         Skip to content
       </a>
+      <script
+        type="application/ld+json"
+        // JSON.stringify output with "<" escaped cannot close the script element.
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD).replace(/</g, '\\u003c') }}
+      />
       <SiteNav />
       <main id="main" tabIndex={-1}>
         <Hero />

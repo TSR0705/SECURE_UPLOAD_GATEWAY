@@ -1,11 +1,16 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import { Providers } from '../lib/providers';
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '../lib/site';
 
 export const metadata: Metadata = {
-  title: 'Secure Upload Gateway | Security Operations Console',
-  description:
-    'Zone 8 administrative security control plane for multi-engine analysis, policy enforcement, and audit chain verification.',
+  metadataBase: new URL(SITE_URL),
+  title: { default: SITE_NAME, template: `%s | ${SITE_NAME}` },
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
+  // Google Search Console ownership (URL-prefix property). The same check also exists as the
+  // file public/googlefbab74ecddd57027.html. Keep both while the property is in use.
+  verification: { google: 'xNAxrW8mmPtmmFIViHJAPP5MpPYPqv2JnOJLfsg4sGE' },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

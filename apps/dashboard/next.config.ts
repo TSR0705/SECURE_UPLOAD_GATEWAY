@@ -11,7 +11,13 @@ const nextConfig: NextConfig = {
       }
     : {}),
   async headers() {
+    // Signed-in areas, sign-in pages and the API proxy must not appear in search results.
+    const privateSections =
+      'login|console|api|overview|upload|files|threats|quarantine|storage|policies|audit|analytics|admin|users|health|settings';
+    const noindex = [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }];
     return [
+      { source: `/:section(${privateSections})`, headers: noindex },
+      { source: `/:section(${privateSections})/:path*`, headers: noindex },
       {
         source: '/(.*)',
         headers: [
