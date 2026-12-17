@@ -161,7 +161,7 @@ export function UserFormModal({ mode, user, isOpen, onClose, onSubmit }: Props) 
               className={INPUT}
               value={v.name}
               onChange={(e) => set('name', e.target.value)}
-              placeholder="e.g. Raeesah Nuzhat"
+              placeholder="e.g. Jordan Lee"
             />
           </Field>
           <div className="grid grid-cols-2 gap-3">
@@ -171,7 +171,7 @@ export function UserFormModal({ mode, user, isOpen, onClose, onSubmit }: Props) 
                 className={INPUT}
                 value={v.username}
                 onChange={(e) => set('username', e.target.value)}
-                placeholder="e.g. raeesah.nuzhat"
+                placeholder="e.g. jordan.lee"
               />
             </Field>
             <Field id="uf-email" label="Email Address (sign-in)" error={errors.email}>

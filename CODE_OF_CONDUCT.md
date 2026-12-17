@@ -6,9 +6,9 @@ and do not harass anyone, in issues, pull requests, reviews or any other project
 
 ## Reporting
 
-Report unacceptable behaviour to the maintainers listed in [GOVERNANCE.md](GOVERNANCE.md), privately,
-through GitHub (a direct message or e-mail address on their GitHub profile). Reports are handled
-confidentially. Maintainers may remove, edit or reject contributions and may block participants who
+Report unacceptable behaviour to the maintainer listed in [GOVERNANCE.md](GOVERNANCE.md), privately,
+through GitHub (a direct message or e-mail address on his GitHub profile). Reports are handled
+confidentially. The maintainer may remove, edit or reject contributions and may block participants who
 break this code.
 
 Security vulnerabilities are not conduct issues; report them as described in [SECURITY.md](SECURITY.md).

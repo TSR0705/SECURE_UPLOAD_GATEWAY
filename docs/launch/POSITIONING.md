@@ -1,6 +1,6 @@
 # Positioning and launch drafts
 
-Drafts for the maintainers to edit and publish themselves. Every statement below is backed by the
+Drafts for the author to edit and publish. Every statement below is backed by the
 repository; do not add numbers, users or comparisons that are not.
 
 ## One-line tagline
@@ -22,7 +22,7 @@ approved files into clean storage. Hash-chained audit log. TypeScript, Fastify, 
 
 ## Short announcement (LinkedIn / X)
 
-> We built SUG, a quarantine-first upload gateway, as our cloud security course project at SRM IST.
+> I built SUG, a quarantine-first upload gateway, as my cloud security course project at SRM IST.
 > Files go to quarantine first, get scanned (ClamAV, YARA-X, format and archive checks), and a
 > fail-closed rule engine decides on the exact stored version. Approved files are re-downloaded,
 > re-hashed and encrypted before they reach clean storage, and every step lands in a hash-chained audit
@@ -40,7 +40,7 @@ approved files into clean storage. Hash-chained audit log. TypeScript, Fastify, 
    encrypting.
 5. **Encryption and audit, honestly:** per-file AES-256-GCM keys wrapped by a local KEK (no KMS yet); a
    hash chain that makes tampering detectable, not impossible.
-6. **What we did not build:** CDR, KMS, webhooks, MFA; GCS verified only on an emulator.
+6. **What I did not build:** CDR, KMS, webhooks, MFA; GCS verified only on an emulator.
 7. **Running it for free:** one VM with Docker Compose, Caddy, and a VM that switches itself off when
    idle.
 

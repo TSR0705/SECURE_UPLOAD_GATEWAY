@@ -11,9 +11,6 @@ authors:
   - given-names: Tanmay
     family-names: Singh
     affiliation: 'SRM Institute of Science and Technology'
-  - given-names: Raeesah
-    family-names: Nuzhat
-    affiliation: 'SRM Institute of Science and Technology'
 repository-code: 'https://github.com/TSR0705/CLOUD_SECURITY_PROJECT'
 keywords:
   - file upload security

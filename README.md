@@ -116,7 +116,7 @@ Integrating an application: [docs/api/DEVELOPER_QUICKSTART.md](docs/api/DEVELOPE
 | Real-cloud checks | `scripts\aws-p25-verify.ps1`, `scripts\gcp-p26-verify.ps1` |
 
 Latest recorded results: 1,181 passed and 8 skipped across unit, integration and security suites on
-the maintainers' laptop ([docs/release/verification-2026-11-30_1445.txt](docs/release/verification-2026-11-30_1445.txt));
+the author's laptop ([docs/release/verification-2026-11-30_1445.txt](docs/release/verification-2026-11-30_1445.txt));
 854/854 unit tests in a separate Linux run. The 8 skipped tests need real Google Cloud. Emulator results
 are always labelled as emulator results. Index of all evidence: [docs/evidence/README.md](docs/evidence/README.md).
 
@@ -169,7 +169,7 @@ issues.
 [SUPPORT.md](SUPPORT.md) · [GOVERNANCE.md](GOVERNANCE.md) · [CHANGELOG.md](CHANGELOG.md) ·
 [CITATION.cff](CITATION.cff)
 
-**No open-source licence has been granted. All rights are reserved by the authors.** You may read the
-code on GitHub; copying, modifying or redistributing it requires the authors' permission.
+**No open-source licence has been granted. All rights are reserved by the author.** You may read the
+code on GitHub; copying, modifying or redistributing it requires the author's permission.
 
-Authors: Tanmay Singh and Raeesah Nuzhat, SRM Institute of Science and Technology (course 21CSE736P).
+Author: Tanmay Singh, SRM Institute of Science and Technology (course 21CSE736P).

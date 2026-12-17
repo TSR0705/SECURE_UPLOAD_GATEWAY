@@ -44,5 +44,5 @@ Two things that surprise new contributors:
 
 ## Licence of contributions
 
-The project has no open-source licence; all rights are reserved by the authors (see the README). Do not
-open a pull request unless you agree that the maintainers may use your contribution in the project.
+The project has no open-source licence; all rights are reserved by the author (see the README). Do not
+open a pull request unless you agree that the maintainer may use your contribution in the project.

@@ -1,6 +1,6 @@
 # Support
 
-SUG is a student project maintained by two people. There is no paid support and no service-level
+SUG is a student project maintained by its author. There is no paid support and no service-level
 agreement.
 
 | You want to                     | Do this                                                                                                                                  |
@@ -10,5 +10,5 @@ agreement.
 | Ask for a feature               | Open an issue with the **Feature request** template                                                                                      |
 | Ask a usage question            | Read [docs/api/DEVELOPER_QUICKSTART.md](docs/api/DEVELOPER_QUICKSTART.md) and [docs/README.md](docs/README.md) first, then open an issue |
 
-Response times depend on the maintainers' availability. Never paste API keys, passwords, tokens or
+Response times depend on the maintainer's availability. Never paste API keys, passwords, tokens or
 `.env` contents into an issue.
