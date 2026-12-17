@@ -74,3 +74,13 @@ docs/track4/gcp-preflight.txt
 
 # Local deny-list for scripts/git-publish.ps1 (account IDs, personal e-mail fragments)
 scripts/.publish-denylist.local
+
+# Course reports and presentation binaries kept locally only (not published on GitHub)
+docs/academic/review-2/Secure_Upload_Gateway_Review_2.pdf
+docs/academic/review-2/Secure_Upload_Gateway_Review_2.pptx
+docs/review2/Secure_Upload_Gateway_Review_2.pdf
+docs/review2/Secure_Upload_Gateway_Review_2.pptx
+docs/review2/report/Secure_Upload_Gateway_Report.docx
+docs/review2/report/Secure_Upload_Gateway_Report.pdf
+docs/track5/Secure_Upload_Gateway_Final_Review.pptx
+docs/track5/Secure_Upload_Gateway_Report_Final.docx
