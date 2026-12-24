@@ -1,10 +1,14 @@
 # Secure Upload Gateway (SUG)
 
+
+
+[![Live Dashboard](https://img.shields.io/badge/Live_Dashboard-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://sug-dashboard.vercel.app) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white) ![Node.js](https://img.shields.io/badge/Node.js-24-339933?style=for-the-badge&logo=nodedotjs&logoColor=white) ![Fastify](https://img.shields.io/badge/Fastify-5-000000?style=for-the-badge&logo=fastify&logoColor=white) ![Next.js](https://img.shields.io/badge/Next.js-16-000000?style=for-the-badge&logo=nextdotjs&logoColor=white) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white) ![AWS S3](https://img.shields.io/badge/AWS_S3-569A31?style=for-the-badge&logo=amazons3&logoColor=white) ![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white) ![Vitest](https://img.shields.io/badge/Vitest-6E9F18?style=for-the-badge&logo=vitest&logoColor=white)
+
 **Quarantine-first file upload security: every upload is scanned, decided and re-verified before it
 reaches trusted storage.**
 
-[![CI](https://github.com/TSR0705/CLOUD_SECURITY_PROJECT/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/TSR0705/CLOUD_SECURITY_PROJECT/actions/workflows/ci.yml)
-[![CodeQL](https://github.com/TSR0705/CLOUD_SECURITY_PROJECT/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/TSR0705/CLOUD_SECURITY_PROJECT/actions/workflows/codeql.yml)
+[![CI](https://github.com/TSR0705/SECURE_UPLOAD_GATEWAY/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/TSR0705/SECURE_UPLOAD_GATEWAY/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/TSR0705/SECURE_UPLOAD_GATEWAY/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/TSR0705/SECURE_UPLOAD_GATEWAY/actions/workflows/codeql.yml)
 
 Applications send uploads to SUG instead of writing straight to a bucket. SUG streams each file into
 quarantine, inspects it with ClamAV, YARA-X and format-aware checks, makes a deterministic fail-closed
