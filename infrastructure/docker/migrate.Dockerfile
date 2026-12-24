@@ -9,7 +9,7 @@ ENV NODE_ENV=production
 
 WORKDIR /app
 
-RUN corepack enable && corepack prepare pnpm@12.5.1 --activate
+RUN corepack enable && corepack prepare pnpm@12.30.1 --activate
 
 COPY pnpm-lock.yaml pnpm-workspace.yaml package.json ./
 # node-pg-migrate and pg are root devDependencies; install them although NODE_ENV=production.

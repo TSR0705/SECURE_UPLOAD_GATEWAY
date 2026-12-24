@@ -61,7 +61,7 @@ jobs:
       - name: Enable Corepack & Install Pinned pnpm
         run: |
           corepack enable
-          corepack prepare pnpm@12.5.1 --activate
+          corepack prepare pnpm@12.30.1 --activate
 
       - name: Get pnpm store directory
         shell: bash
